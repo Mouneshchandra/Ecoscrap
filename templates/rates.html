@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Scrap rates | EcoScrap{% endblock %}
+{% block content %}
+<section class="page-intro">
+    <p class="eyebrow">Transparent by design</p>
+    <h1>Know what your scrap is worth.</h1>
+    <p>Our team keeps these rates current so there are no surprises when your pickup arrives.</p>
+</section>
+<section class="rates-page-layout">
+    <div class="rates-grid rates-page-grid">
+        {% for rate in rates %}
+        <article class="rate-card rate-card-large">
+            <div class="rate-image" style="background-image: url('{{ rate.image_url }}')"><span>{{ "%02d"|format(loop.index) }}</span></div>
+            <div class="rate-content"><p class="card-kicker">{{ rate.category }}</p><h2>{{ rate.label }}</h2><p class="large-price">₹{{ "%.2f"|format(rate.rate_per_kg) }} <span>/ kg</span></p></div>
+        </article>
+        {% else %}<p>Rates are being updated. Please check back shortly.</p>{% endfor %}
+    </div>
+    <aside class="side-note"><span class="note-icon">↗</span><h2>Have a mixed load?</h2><p>That’s okay. Select the closest category when you book and our collection partner will help sort it at pickup.</p><a class="button" href="{{ url_for('booking_page') }}">Book a pickup <span>↗</span></a></aside>
+</section>
+{% endblock %}

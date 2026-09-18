@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Book a pickup | EcoScrap{% endblock %}
+{% block content %}
+<section class="page-intro booking-intro">
+    <p class="eyebrow">A few details, then we take it from here</p>
+    <h1>Let's get your pickup on the calendar.</h1>
+    <p>Tell us what you have and where to find it. A collection partner will confirm your slot.</p>
+</section>
+<section class="booking-layout">
+    <div class="form-panel">
+        <div class="form-panel-heading"><span>01</span><div><h2>Pickup details</h2><p>Everything with a * is required.</p></div></div>
+        <form class="booking-form booking-form-grid" id="bookingForm">
+            <label for="name">Your name *<input type="text" id="name" name="name" placeholder="Aarav Sharma" required></label>
+            <label for="phone">Phone number *<input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required></label>
+            <label for="email">Email address *<input type="email" id="email" name="email" placeholder="you@example.com" required></label>
+            <label for="address" class="full-field">Pickup address *<input type="text" id="address" name="address" placeholder="Flat, street, neighbourhood" required></label>
+            <label for="waste_type">What are you recycling? *<select id="waste_type" name="waste_type" required>{% for rate in rates %}<option value="{{ rate.category }}">{{ rate.label }}</option>{% endfor %}</select></label>
+            <label for="preferred_date">Preferred date *<input type="date" id="preferred_date" name="preferred_date" required></label>
+            <label for="preferred_time_slot">Best time *<select id="preferred_time_slot" name="preferred_time_slot" required><option value="morning">Morning · 9am–12pm</option><option value="afternoon">Afternoon · 12pm–4pm</option><option value="evening">Evening · 4pm–7pm</option></select></label>
+            <label for="notes" class="full-field">Anything we should know?<input type="text" id="notes" name="notes" placeholder="Gate code, approximate quantity, or other notes"></label>
+            <div class="form-submit full-field"><button class="button" type="submit">Confirm pickup request <span>↗</span></button><p id="bookingResult" role="status"></p></div>
+        </form>
+    </div>
+    <aside class="booking-aside"><div class="aside-step"><span>01</span><div><strong>Tell us about it</strong><p>Share the material, address, and a time that suits you.</p></div></div><div class="aside-step"><span>02</span><div><strong>We confirm</strong><p>A collection partner gets in touch within 24 hours.</p></div></div><div class="aside-step"><span>03</span><div><strong>Get paid</strong><p>We weigh your scrap and pay based on the live rate.</p></div></div></aside>
+</section>
+{% endblock %}

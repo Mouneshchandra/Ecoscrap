@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}EcoScrap | Make every kilo count{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="hero-copy">
+        <p class="eyebrow">A cleaner city starts at your doorstep</p>
+        <h1>Turn your <em>scrap</em> into something valuable.</h1>
+        <p class="hero-lede">Book a reliable pickup, see fair live rates, and get paid for keeping useful materials in circulation.</p>
+        <div class="hero-actions">
+            <a class="button" href="{{ url_for('booking_page') }}">Schedule a pickup <span>↗</span></a>
+            <a class="quiet-link" href="{{ url_for('rates_page') }}">See today's rates <span>→</span></a>
+        </div>
+        <div class="hero-proof"><strong>4.9/5</strong><span>from happy recyclers</span><i></i><strong>24h</strong><span>average response</span></div>
+    </div>
+    <div class="hero-art" aria-label="Illustration of sorted recyclable materials">
+        <div class="sun-disc"></div><div class="leaf leaf-one">◜</div><div class="leaf leaf-two">◝</div>
+        <div class="scrap-stack"><span class="bottle"></span><span class="paper"></span><span class="can"></span><span class="box"></span></div>
+        <div class="art-note"><strong>Good stuff</strong><span>deserves another life</span></div>
+    </div>
+</section>
+
+<section class="impact-strip">
+    <div><span class="impact-number">01</span><strong>Sort at home</strong><small>We accept the everyday stuff.</small></div>
+    <div><span class="impact-number">02</span><strong>We collect</strong><small>Pick a time that works for you.</small></div>
+    <div><span class="impact-number">03</span><strong>You get paid</strong><small>Transparent weight and rates.</small></div>
+</section>
+
+<section class="home-rates-section">
+    <div class="section-heading"><div><p class="eyebrow">What's it worth?</p><h2>Fair rates, updated by our team.</h2></div><a class="quiet-link" href="{{ url_for('rates_page') }}">View all rates <span>→</span></a></div>
+    <div class="rates-grid compact-grid">
+        {% for rate in rates[:3] %}
+        <article class="rate-card">
+            <div class="rate-image" style="background-image: url('{{ rate.image_url }}')"><span>{{ "%02d"|format(loop.index) }}</span></div>
+            <div class="rate-content"><h3>{{ rate.label }}</h3><p>₹{{ "%.2f"|format(rate.rate_per_kg) }} <span>/ kg</span></p></div>
+        </article>
+        {% else %}<p>No rates are available yet.</p>{% endfor %}
+    </div>
+</section>
+
+<section class="home-cta">
+    <div><p class="eyebrow">Ready when you are</p><h2>One small pickup.<br><em>A lot less waste.</em></h2></div>
+    <a class="button button-light" href="{{ url_for('booking_page') }}">Book your first pickup <span>↗</span></a>
+</section>
+{% endblock %}
+

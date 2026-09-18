@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Scrap Rates – EcoScrap Admin{% endblock %}
+
+{% block content %}
+<section>
+    <h2>Scrap Rates</h2>
+    <p>Rates you set here update the public homepage and are used to auto-calculate payouts.</p>
+
+    <table>
+        <thead><tr><th>Category</th><th>Label</th><th>Rate (₹/kg)</th><th></th></tr></thead>
+        <tbody>
+        {% for rate in rates %}
+            <tr>
+                <td>{{ rate.category }}</td>
+                <td><input type="text" class="rate-label" data-category="{{ rate.category }}" value="{{ rate.label }}"></td>
+                <td><input type="number" step="0.01" class="rate-value" data-category="{{ rate.category }}" value="{{ rate.rate_per_kg }}"></td>
+                <td><button class="save-rate-btn" data-category="{{ rate.category }}">Save</button></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <h3>Add a New Waste Category</h3>
+    <form id="newRateForm" class="booking-form">
+        <label for="r_category">Category key (e.g. "textile")</label>
+        <input type="text" id="r_category" required>
+        <label for="r_label">Display label</label>
+        <input type="text" id="r_label" required>
+        <label for="r_rate">Rate per kg (₹)</label>
+        <input type="number" step="0.01" id="r_rate" required>
+        <label for="r_image">Image URL</label>
+        <input type="text" id="r_image" placeholder="https://...">
+        <button type="submit">Add Category</button>
+    </form>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

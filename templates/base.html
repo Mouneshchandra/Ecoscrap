@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}EcoScrap{% endblock %}</title>
+    <meta name="description" content="EcoScrap makes responsible scrap recycling simple, transparent, and rewarding.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="{{ body_class|default('public-page') }}">
+    <header class="site-header">
+        <a class="brand" href="{{ url_for('home') }}" aria-label="EcoScrap home">
+            <span class="brand-mark">↗</span>
+            <span>
+                <strong>EcoScrap</strong>
+                <small>recycle with purpose</small>
+            </span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            {% if body_class|default('public-page') == 'admin-page' %}
+                <a class="{{ 'active' if request.endpoint == 'admin_dashboard' else '' }}" href="{{ url_for('admin_dashboard') }}">Overview</a>
+                <a class="{{ 'active' if request.endpoint == 'admin_requests' else '' }}" href="{{ url_for('admin_requests') }}">Requests</a>
+                <a class="{{ 'active' if request.endpoint == 'admin_vehicles' else '' }}" href="{{ url_for('admin_vehicles') }}">Vehicles</a>
+                <a class="{{ 'active' if request.endpoint == 'admin_rates' else '' }}" href="{{ url_for('admin_rates') }}">Rates</a>
+            {% else %}
+                <a class="{{ 'active' if request.endpoint == 'home' else '' }}" href="{{ url_for('home') }}">Home</a>
+                <a class="{{ 'active' if request.endpoint == 'rates_page' else '' }}" href="{{ url_for('rates_page') }}">Rates</a>
+                <a class="{{ 'active' if request.endpoint == 'booking_page' else '' }}" href="{{ url_for('booking_page') }}">How it works</a>
+                <a class="{{ 'active' if request.endpoint == 'contact_page' else '' }}" href="{{ url_for('contact_page') }}">Contact</a>
+            {% endif %}
+        </nav>
+        <div class="header-actions">
+            {% if current_user.is_authenticated %}
+                <a class="text-link" href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+                <a class="button button-small button-dark" href="{{ url_for('admin_logout') }}">Log out</a>
+            {% else %}
+                <a class="text-link" href="{{ url_for('admin_login') }}">Staff login</a>
+            {% endif %}
+            {% if body_class|default('public-page') != 'admin-page' %}<a class="button button-small" href="{{ url_for('booking_page') }}">Book a pickup <span>↗</span></a>{% endif %}
+        </div>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-container">
+            {% for category, message in messages %}
+                <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    {% endwith %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div><strong>EcoScrap</strong><span>Less waste. More worth.</span></div>
+        <p>&copy; {{ 2026 }} EcoScrap. Built for a cleaner tomorrow.</p>
+        <a href="{{ url_for('contact_page') }}">Get in touch ↗</a>
+    </footer>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

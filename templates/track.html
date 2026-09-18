@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Track Booking #{{ booking.id }} – EcoScrap{% endblock %}
+
+{% block content %}
+<section>
+    <h2>Booking #{{ booking.id }}</h2>
+    <table class="track-table">
+        <tr><th>Status</th><td><span class="badge badge-{{ booking.status }}">{{ booking.status }}</span></td></tr>
+        <tr><th>Name</th><td>{{ booking.name }}</td></tr>
+        <tr><th>Waste Type</th><td>{{ booking.waste_type }}</td></tr>
+        <tr><th>Preferred Date</th><td>{{ booking.preferred_date }}</td></tr>
+        <tr><th>Time Slot</th><td>{{ booking.preferred_time_slot }}</td></tr>
+        <tr><th>Assigned Vehicle</th><td>{{ booking.vehicle.name if booking.vehicle else "Not yet assigned" }}</td></tr>
+        <tr><th>Quantity Collected</th><td>{{ booking.quantity_kg or "-" }} kg</td></tr>
+        <tr><th>Amount Due</th><td>{{ "₹%.2f"|format(booking.amount_due) if booking.amount_due else "-" }}</td></tr>
+    </table>
+</section>
+{% endblock %}

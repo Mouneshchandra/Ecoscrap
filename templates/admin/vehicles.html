@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Vehicles – EcoScrap Admin{% endblock %}
+
+{% block content %}
+<section>
+    <h2>Collection Vehicles</h2>
+
+    <form id="vehicleForm" class="booking-form">
+        <label for="v_name">Vehicle Name</label>
+        <input type="text" id="v_name" placeholder="e.g. Mini Truck 1" required>
+
+        <label for="v_plate">Plate Number</label>
+        <input type="text" id="v_plate" placeholder="e.g. KA-01-AB-1234" required>
+
+        <label for="v_driver">Driver Name</label>
+        <input type="text" id="v_driver" placeholder="Driver's name">
+
+        <label for="v_phone">Driver Phone</label>
+        <input type="text" id="v_phone" placeholder="Driver's phone number">
+
+        <button type="submit">Add Vehicle</button>
+    </form>
+
+    <table id="vehiclesTable">
+        <thead>
+            <tr><th>Name</th><th>Plate</th><th>Driver</th><th>Phone</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody id="vehiclesBody">
+            <tr><td colspan="6">Loading...</td></tr>
+        </tbody>
+    </table>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}
